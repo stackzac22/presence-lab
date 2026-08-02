@@ -69,3 +69,5 @@ cd /home/tec/HA && .esphome-venv/bin/esphome run c5-mmwave-dongle.yaml --device 
 **Recovery note:** an interrupted flash (wrong button) does **not** brick the C5 — it falls back to ROM download mode. Verify with `esptool --port /dev/ttyACM0 chip-id`, then just re-run the flash command above.
 
 **Still TODO:** measure detection range (move/still), latency, idle false-positive rate, current draw for the bake-off table; test the Android USB-OTG path.
+
+**Board swap to try — C6 instead of C5:** the mmWave sensor's own docs recommend the **ESP32-C6** over the C5 (already have the sensor, just need the C6 board). Re-verify the D1 JSON pipeline once swapped — check UART pin numbering/variant string changes (`board: esp32-c6-devkitc-1` or whichever C6 dev board, `variant: esp32c6`) since C6 pinout won't match C5 1:1.
